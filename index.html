@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CureCloud - Healthcare Data Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🏥 CureCloud</h1>
+            <p class="subtitle">Healthcare Data Management System</p>
+            <nav class="nav-links">
+                <a href="research.html" class="nav-link">🔬 Research Analytics</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Patient Form Section -->
+            <section class="form-section">
+                <h2>Add New Patient</h2>
+                <form id="patientForm" class="patient-form">
+                    <div class="form-group">
+                        <label for="patientName">Patient Name:</label>
+                        <input type="text" id="patientName" name="name" required placeholder="Enter patient's full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dateOfBirth">Date of Birth:</label>
+                        <input type="date" id="dateOfBirth" name="dob" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="medicalCondition">Medical Condition:</label>
+                        <input type="text" id="medicalCondition" name="condition" required placeholder="Enter medical condition">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="medicalImage">Medical Image/File:</label>
+                        <input type="file" id="medicalImage" name="file" accept="image/*,.pdf,.doc,.docx" class="file-input">
+                        <small class="file-help">Supported formats: Images, PDF, Word documents</small>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span class="btn-text">Add Patient</span>
+                        <span class="btn-loading" style="display: none;">Adding...</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Patient List Section -->
+            <section class="patient-list-section">
+                <h2>Patient Records</h2>
+                <div class="list-controls">
+                    <button id="refreshBtn" class="refresh-btn">🔄 Refresh</button>
+                    <span id="patientCount" class="patient-count">0 patients</span>
+                </div>
+                <div id="patientList" class="patient-list">
+                    <!-- Patient records will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Chart Section -->
+            <section class="chart-section">
+                <h2>Patient Statistics</h2>
+                <div class="chart-container">
+                    <canvas id="conditionChart" width="400" height="200"></canvas>
+                </div>
+            </section>
+        </main>
+
+        <!-- Status Messages -->
+        <div id="statusMessage" class="status-message" style="display: none;"></div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

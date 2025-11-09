@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CureCloud - Research Analytics</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="research.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        
+        <header class="header">
+            <h1>🔬 CureCloud Research</h1>
+            <p class="subtitle">Healthcare Data Analytics & Research Tools</p>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">← Back to Patient Management</a>
+            </nav>
+        </header>
+
+        
+        <main class="main-content">
+            
+            <section class="filter-section">
+                <h2>Research Filters</h2>
+                <div class="filter-controls">
+                    <div class="filter-group">
+                        <label for="dateFrom">From Date:</label>
+                        <input type="date" id="dateFrom" name="dateFrom">
+                    </div>
+                    <div class="filter-group">
+                        <label for="dateTo">To Date:</label>
+                        <input type="date" id="dateTo" name="dateTo">
+                    </div>
+                    <div class="filter-group">
+                        <label for="conditionFilter">Condition:</label>
+                        <select id="conditionFilter" name="conditionFilter">
+                            <option value="">All Conditions</option>
+                        </select>
+                    </div>
+                    <button id="applyFilters" class="filter-btn">Apply Filters</button>
+                    <button id="clearFilters" class="clear-btn">Clear Filters</button>
+                    <button id="exportData" class="export-btn">📊 Export Data</button>
+                </div>
+            </section>
+
+            <!-- Analytics Charts -->
+            <section class="analytics-section">
+                <h2>Research Analytics</h2>
+                
+                
+                <div class="chart-container">
+                    <h3>Condition Distribution</h3>
+                    <canvas id="conditionChart" width="400" height="200"></canvas>
+                </div>
+
+                
+                <div class="chart-container">
+                    <h3>Age Group Analysis</h3>
+                    <canvas id="ageGroupChart" width="400" height="200"></canvas>
+                </div>
+
+                
+                <div class="chart-container">
+                    <h3>Patient Registration Trends</h3>
+                    <canvas id="trendChart" width="400" height="200"></canvas>
+                </div>
+
+                
+                <div class="chart-container">
+                    <h3>Research Summary</h3>
+                    <div id="summaryStats" class="summary-stats">
+                        
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        
+        <div id="statusMessage" class="status-message" style="display: none;"></div>
+    </div>
+
+    
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>Loading research data...</p>
+    </div>
+
+    
+    <script src="research.js"></script>
+</body>
+</html>
